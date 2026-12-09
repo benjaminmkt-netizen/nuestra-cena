@@ -58,3 +58,9 @@ html{background:var(--bg)}
 .top .brand.grow{flex:1}
 .ticket .trow .btn.glass{height:46px}
 .note .btn{flex:none}
+.pick,.fgrid label.pick{position:relative;display:flex;grid-template-columns:none;align-items:center;gap:12px;height:54px;margin-top:6px;padding:0 16px;border-radius:16px;background:var(--surface-2);cursor:pointer;border:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.pick:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px var(--focus)}
+.pick svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--wine-text);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pv{flex:1;font-size:16px;font-weight:600;color:var(--ink)}
+.pchev{font-size:13px;font-weight:600;color:var(--wine-text)}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;border:0;font-size:16px}

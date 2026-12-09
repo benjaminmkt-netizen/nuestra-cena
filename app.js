@@ -103,6 +103,15 @@ const radios=(name,arr,sel)=>`<div class="chips">${arr.map(v=>{const[val,l]=Arra
 const who=q=>{const n=N();return q==='a'?n.a:q==='b'?n.b:'Ambos'};
 const prog=(a,b,l)=>`<div class="prog"><span class="caption">${a} de ${b} ${l}</span><span class="label">${Math.round(pct(a,b))}%</span></div><div class="bar"><i style="width:${pct(a,b)}%"></i></div>`;
 const L=(l,inp,full)=>`<label${full?' class="full"':''}><span class="label">${l}</span>${inp}</label>`;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function quickDates(){const t=new Date();t.setHours(12,0,0,0);const nxt=dow=>{const d=new Date(t);d.setDate(d.getDate()+((dow-d.getDay()+7)%7));return d};
+  const vi=nxt(5),sa=nxt(6),ps=new Date(sa);ps.setDate(ps.getDate()+7);return [['Este viernes '+vi.getDate(),ymd(vi)],['Este sábado '+sa.getDate(),ymd(sa)],['Próximo sábado '+ps.getDate(),ymd(ps)]]}
+const CAL=sv('<rect x="3.8" y="5" width="16.4" height="15" rx="3.5"/><path d="M3.8 9.8h16.4M8.2 3.2v3.4M15.8 3.2v3.4"/>'),CLOCK=sv('<circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 2"/>');
+function dateF(v){return `<div class="full"><span class="label">Fecha</span><label class="pick">${CAL}<span class="pv" data-pv="fecha">${v?esc(fFecha({fecha:v},1)):'Elegir fecha'}</span><span class="pchev">Cambiar</span><input type="date" name="fecha" value="${esc(v||'')}" data-ch="pick"></label>
+  <div class="chips" style="margin-top:8px">${quickDates().map(([l,d])=>`<button type="button" class="chip" data-act="qpick" data-n="fecha" data-v="${d}" aria-pressed="${v===d}">${l}</button>`).join('')}</div></div>`}
+function horaF(v,formato){const hs=formato==='b'?['11:00','12:00','13:00']:['19:00','20:00','21:00'];
+  return `<div class="full"><span class="label">Hora</span><label class="pick">${CLOCK}<span class="pv" data-pv="hora">${v?esc(fHora({hora:v})):'Elegir hora'}</span><span class="pchev">Cambiar</span><input type="time" name="hora" value="${esc(v||'')}" data-ch="pick"></label>
+  <div class="chips" style="margin-top:8px">${hs.map(h=>`<button type="button" class="chip" data-act="qpick" data-n="hora" data-v="${h}" aria-pressed="${v===h}">${fHora({hora:h})}</button>`).join('')}</div></div>`}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 
 /* ---------- inspiración ---------- */
@@ -277,12 +286,12 @@ function modalV(){
     if(st===1)return sh('¿Qué celebran?',dots+`<form data-form="w1" class="fgrid">${L('Motivo',radios('motivo',EJ.motivos,d.motivo||'pa'),1)}${L('Nombre de la cena',`<input class="field" type="text" name="nombre" value="${esc(d.nombre||'')}" placeholder="Si lo dejan vacío, usamos el motivo">`,1)}${nav('Siguiente')}</form>`);
     if(st===2)return sh('¿Cómo será?',dots+`<form data-form="w2" class="fgrid">${L('Formato',radios('formato',EJ.formatos.map(x=>[x[0],x[1]]),d.formato||'e'),1)}<p class="caption full" style="margin-top:-6px">${EJ.formatos.map(x=>`<b>${x[1]}:</b> ${x[2]}`).join(' · ')}</p>${L('Ambiente',radios('ambiente',EJ.ambientes,d.ambiente||'c'),1)}${nav('Siguiente')}</form>`);
     const others=Object.entries(S.cenas);
-    return sh('¿Cuándo y cuántos?',dots+`<form data-form="w3" class="fgrid">${L('Fecha',`<input class="field" type="date" name="fecha" value="${esc(d.fecha||'')}">`)}${L('Hora',`<input class="field" type="time" name="hora" value="${esc(d.hora||'20:00')}">`)}${L('Personas',`<input class="field" type="number" name="personas" min="1" max="60" value="${+d.personas||2}">`)}${L('Lugar',`<input class="field" type="text" name="lugar" value="${esc(d.lugar||'')}" placeholder="Nuestra casa">`)}
+    return sh('¿Cuándo y cuántos?',dots+`<form data-form="w3" class="fgrid">${dateF(d.fecha)}${horaF(d.hora||'20:00',d.formato)}${L('Personas',`<input class="field" type="number" name="personas" min="1" max="60" value="${+d.personas||2}">`)}${L('Lugar',`<input class="field" type="text" name="lugar" value="${esc(d.lugar||'')}" placeholder="Nuestra casa">`)}
      ${L('Empezar con',`<select class="field" name="tpl">${opts([['sug','Tareas sugeridas para '+lab(EJ.motivos,d.motivo).toLowerCase()],['','Sin tareas'],...others.map(([id,o])=>['c:'+id,'Copia de '+o.nombre])],m.from?'c:'+m.from:'sug')}</select>`,1)}<p class="caption full">La temporada se toma de la fecha para sugerir platillos de temporada.</p>${nav('Crear cena')}</form>`)}
   const c=S.cenas[m.id]||{};
   return sh('Detalles de la cena',`<form data-form="cena" class="fgrid">
   ${L('Nombre',`<input class="field" type="text" name="nombre" value="${esc(c.nombre||'')}" required>`,1)}
-  ${L('Fecha',`<input class="field" type="date" name="fecha" value="${esc(c.fecha||'')}">`)}${L('Hora',`<input class="field" type="time" name="hora" value="${esc(c.hora||'')}">`)}
+  ${dateF(c.fecha)}${horaF(c.hora,c.formato)}
   ${L('Personas',`<input class="field" type="number" name="personas" min="1" max="60" value="${+c.personas||2}">`)}${L('Presupuesto',`<input class="field" type="number" name="presupuesto" min="0" step="any" value="${esc(c.presupuesto||'')}" placeholder="Opcional, MXN">`)}
   ${L('Motivo',`<select class="field" name="motivo">${opts([['','Sin definir'],...EJ.motivos],c.motivo||'')}</select>`)}${L('Formato',`<select class="field" name="formato">${opts([['','Sin definir'],...EJ.formatos.map(x=>[x[0],x[1]])],c.formato||'')}</select>`)}
   ${L('Ambiente',`<select class="field" name="ambiente">${opts([['','Sin definir'],...EJ.ambientes],c.ambiente||'')}</select>`)}${L('Temporada',`<select class="field" name="temporada">${opts([['','Según la fecha'],...EJ.temporadas],c.temporada||'')}</select>`)}
@@ -375,6 +384,7 @@ document.addEventListener('click',e=>{
   else if(a==='closePlato'){S.plato=null;S.confirm=false;render()}
   else if(a==='ideas'){S.ideasT=b.dataset.t||'';go('ideas')}
   else if(a==='ideaT'){S.ideasT=b.dataset.t;render()}
+  else if(a==='qpick'){const f=b.closest('form'),inp=f&&f.querySelector(`input[name=${b.dataset.n}]`);if(inp){inp.value=b.dataset.v;syncPick(inp)}}
   else if(a==='more'){S.modal={t:'opciones'};render()}
   else if(a==='opPlato'){S.modal={t:'opPlato'};render()}
   else if(a==='askDelCena'){S.modal={t:'opciones',confirm:1};render()}
@@ -415,6 +425,11 @@ document.addEventListener('click',e=>{
   else if(a==='copySuper'){const l=superList().filter(x=>!x.casa&&!x.ok);const txt=`Súper · ${cena().nombre}\n`+PASILLOS.map(p=>{const r=l.filter(x=>x.pasillo===p);return r.length?`\n${p}\n`+r.map(x=>`• ${x.nombre}${x.unidad==='al gusto'?'':' — '+qty(x.cant,x.unidad)}`).join('\n'):''}).join('');
     if(navigator.share)navigator.share({text:txt}).catch(()=>{});else navigator.clipboard.writeText(txt).then(()=>toast('Lista copiada'),()=>toast('No se pudo copiar'))}
 });
+function syncPick(inp){const pv=inp.closest('form').querySelector(`[data-pv=${inp.name}]`);if(pv)pv.textContent=inp.value?(inp.name==='fecha'?fFecha({fecha:inp.value},1):fHora({hora:inp.value})):(inp.name==='fecha'?'Elegir fecha':'Elegir hora');
+  inp.closest('div').querySelectorAll('[data-act=qpick]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.v===inp.value)))}
+document.addEventListener('click',e=>{const l=e.target.closest('label.pick');if(!l)return;const inp=l.querySelector('input');if(inp&&inp.showPicker&&e.target!==inp){e.preventDefault();try{inp.showPicker()}catch(x){inp.focus()}}});
+document.addEventListener('input',e=>{if(e.target.dataset.ch==='pick')syncPick(e.target)});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ch==='pick'){syncPick(e.target);return}});
 document.addEventListener('change',e=>{
   const t=e.target,ch=t.dataset.ch,id=t.dataset.id;
   if(t.dataset.up){upFoto(t.dataset.up,t.files&&t.files[0]);t.value='';return}
