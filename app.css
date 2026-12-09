@@ -1,0 +1,51 @@
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
+html{background:var(--bg)}
+.wrap{padding-top:calc(12px + env(safe-area-inset-top))}
+#status{padding-top:calc(10px + env(safe-area-inset-top))}
+#status:not(:empty)+.wrap{padding-top:12px}
+/* puerta con código */
+.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 20%,#7A2436,#3A0D18);color:#FCF5EF}
+.gate .box{width:min(380px,100%);text-align:center;position:relative;padding:40px 26px 30px}
+.gate .box::before{content:"";position:absolute;inset:0;border:1px solid rgba(205,169,99,.7);border-radius:28px;pointer-events:none}
+.gate .box::after{content:"";position:absolute;inset:6px;border:.5px solid rgba(205,169,99,.35);border-radius:23px;pointer-events:none}
+.gate h1{font-size:48px;font-style:italic;margin:4px 0 8px}
+.gate p{color:#EBCBC8;margin:0 0 22px;font-size:15px}
+.gate .field{background:rgba(255,244,238,.1);color:#FCF5EF;border-color:rgba(255,240,230,.2);text-align:center;letter-spacing:.06em;font-weight:600;text-transform:uppercase}
+.gate .field::placeholder{color:rgba(235,203,200,.6);letter-spacing:0;text-transform:none;font-weight:400}
+.gate .field:focus{background:rgba(255,244,238,.14);border-color:#CDA963;box-shadow:0 0 0 4px rgba(205,169,99,.25)}
+.gate .btn{margin-top:12px;width:100%;position:relative;z-index:1}
+.gate .err{color:#FFD2CC;font-size:14px;font-weight:500;min-height:21px;margin:12px 0 0}
+.gate .fine{font-size:12.5px;color:rgba(235,203,200,.75);margin:18px 0 0}
+/* inspiración */
+.insp{background:var(--surface);border-radius:24px;padding:20px;margin:16px 0 0;box-shadow:var(--shadow)}
+.insp .tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.sug{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--hair)}
+.sug .grow h5{font:400 20px/1.15 var(--serif);margin:0}
+.sug .label{font-size:12px}
+.idea{background:var(--surface);border-radius:22px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+.idea .top2{display:flex;gap:12px;align-items:flex-start}
+.idea h4{font-size:23px;flex:1}
+.idea p.caption{margin:6px 0 10px}
+.idea details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);min-height:32px;display:flex;align-items:center;list-style:none}
+.idea details summary::-webkit-details-marker{display:none}
+.idea ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px}
+.idea li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--hair)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 4px 12px;margin:0 -4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{flex:none}
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.guide div{background:var(--surface-2);border-radius:16px;padding:12px 14px}
+.guide b{display:block;font:400 26px/1.1 var(--serif)}
+.guide span{font-size:12.5px;color:var(--ink-2)}
+.install{display:flex;gap:12px;align-items:center;background:var(--gold-tint);border-radius:20px;padding:14px 16px;margin:0 0 16px}
+.install svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.install p{margin:0;font-size:13.5px}
+.steps{display:flex;gap:6px;justify-content:center;margin:-6px 0 18px}
+.steps i{width:24px;height:4px;border-radius:4px;background:var(--hair)}.steps i.on{background:var(--wine)}
+.sheet .sec{margin-top:4px}
+.offline{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#26121A;color:#FCF5EF;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;z-index:30}
