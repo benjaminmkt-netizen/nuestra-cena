@@ -1,5 +1,5 @@
 // Nuestra cena · service worker: la app abre aunque no haya señal.
-const CACHE='nc-v4';
+const CACHE='nc-v5';
 const SHELL=['./','index.html','base.css','app.css','app.js','ideas.js','config.js','vendor/supabase.js','manifest.webmanifest',
  'fonts/instrument-serif-latin-400-normal.woff2','fonts/instrument-serif-latin-400-italic.woff2','fonts/manrope-latin-400-normal.woff2','fonts/manrope-latin-500-normal.woff2','fonts/manrope-latin-600-normal.woff2','fonts/manrope-latin-700-normal.woff2',
  'icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];

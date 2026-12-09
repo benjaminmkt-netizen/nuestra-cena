@@ -112,8 +112,7 @@ function dateF(v){return `<div class="full"><span class="label">Fecha</span><lab
 function horaF(v,formato){const hs=formato==='b'?['11:00','12:00','13:00']:['19:00','20:00','21:00'];
   return `<div class="full"><span class="label">Hora</span><label class="pick">${CLOCK}<span class="pv" data-pv="hora">${v?esc(fHora({hora:v})):'Elegir hora'}</span><span class="pchev">Cambiar</span><input type="time" name="hora" value="${esc(v||'')}" data-ch="pick"></label>
   <div class="chips" style="margin-top:8px">${hs.map(h=>`<button type="button" class="chip" data-act="qpick" data-n="hora" data-v="${h}" aria-pressed="${v===h}">${fHora({hora:h})}</button>`).join('')}</div></div>`}
-function persF(v){return `<div class="full"><span class="label">Personas</span><div class="pstep"><button type="button" data-act="pstep" data-d="-1" aria-label="Menos personas">${I.minus}</button><b data-pv="personas">${v}</b><span>${v===1?'persona':'personas'}</span><button type="button" data-act="pstep" data-d="1" aria-label="Más personas">${I.plus}</button><input type="hidden" name="personas" value="${v}"></div>
-  <div class="chips" style="margin-top:8px">${[2,4,6,8,10,12].map(n=>`<button type="button" class="chip" data-act="qpick" data-n="personas" data-v="${n}" aria-pressed="${v===n}">${n}</button>`).join('')}</div></div>`}
+function persF(v){const n=Math.min(60,Math.max(1,v||2)),max=Math.max(30,n);return L('Personas',`<select class="field" name="personas">${opts(Array.from({length:max},(_,i)=>[String(i+1),`${i+1} ${i?'personas':'persona'}`]),String(n))}</select>`,1)}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 
 /* ---------- inspiración ---------- */
@@ -386,7 +385,6 @@ document.addEventListener('click',e=>{
   else if(a==='closePlato'){S.plato=null;S.confirm=false;render()}
   else if(a==='ideas'){S.ideasT=b.dataset.t||'';go('ideas')}
   else if(a==='ideaT'){S.ideasT=b.dataset.t;render()}
-  else if(a==='pstep'){const inp=b.closest('form').querySelector('input[name=personas]');inp.value=Math.max(1,Math.min(60,(+inp.value||2)+ +b.dataset.d));syncPick(inp)}
   else if(a==='qpick'){const f=b.closest('form'),inp=f&&f.querySelector(`input[name=${b.dataset.n}]`);if(inp){inp.value=b.dataset.v;syncPick(inp)}}
   else if(a==='more'){S.modal={t:'opciones'};render()}
   else if(a==='opPlato'){S.modal={t:'opPlato'};render()}
@@ -428,7 +426,7 @@ document.addEventListener('click',e=>{
   else if(a==='copySuper'){const l=superList().filter(x=>!x.casa&&!x.ok);const txt=`Súper · ${cena().nombre}\n`+PASILLOS.map(p=>{const r=l.filter(x=>x.pasillo===p);return r.length?`\n${p}\n`+r.map(x=>`• ${x.nombre}${x.unidad==='al gusto'?'':' — '+qty(x.cant,x.unidad)}`).join('\n'):''}).join('');
     if(navigator.share)navigator.share({text:txt}).catch(()=>{});else navigator.clipboard.writeText(txt).then(()=>toast('Lista copiada'),()=>toast('No se pudo copiar'))}
 });
-function syncPick(inp){if(inp.name==='personas'){const f=inp.closest('form'),n=+inp.value;f.querySelector('[data-pv=personas]').textContent=n;f.querySelector('[data-pv=personas]+span').textContent=n===1?'persona':'personas';f.querySelectorAll('[data-n=personas]').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.v===n)));return}const pv=inp.closest('form').querySelector(`[data-pv=${inp.name}]`);if(pv)pv.textContent=inp.value?(inp.name==='fecha'?fFecha({fecha:inp.value},1):fHora({hora:inp.value})):(inp.name==='fecha'?'Elegir fecha':'Elegir hora');
+function syncPick(inp){const pv=inp.closest('form').querySelector(`[data-pv=${inp.name}]`);if(pv)pv.textContent=inp.value?(inp.name==='fecha'?fFecha({fecha:inp.value},1):fHora({hora:inp.value})):(inp.name==='fecha'?'Elegir fecha':'Elegir hora');
   inp.closest('div').querySelectorAll('[data-act=qpick]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.v===inp.value)))}
 document.addEventListener('click',e=>{const l=e.target.closest('label.pick');if(!l)return;const inp=l.querySelector('input');if(inp&&inp.showPicker&&e.target!==inp){e.preventDefault();try{inp.showPicker()}catch(x){inp.focus()}}});
 document.addEventListener('input',e=>{if(e.target.dataset.ch==='pick')syncPick(e.target)});
