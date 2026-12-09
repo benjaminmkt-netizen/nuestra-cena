@@ -22,15 +22,16 @@ const I={x:sv('<path d="M7 7l10 10M17 7 7 17"/>'),plus:sv('<path d="M12 5v14M5 1
  edit:sv('<path d="M14.5 5.5l4 4M4.5 19.5l.8-3.7L15.6 5.5a1.4 1.4 0 0 1 2 0l.9.9a1.4 1.4 0 0 1 0 2L8.2 18.7z"/>'),
  down:sv('<path d="M12 4.5v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/>'),share:sv('<path d="M12 15V4.5M8 8l4-4 4 4"/><path d="M6.5 11.5H6a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4.5a2 2 0 0 0-2-2h-.5"/>'),
  cam:sv('<path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h1.2l1.1-1.6a1.3 1.3 0 0 1 1.1-.6h4a1.3 1.3 0 0 1 1.1.6L16.2 6h1.2A2.6 2.6 0 0 1 20 8.6v7.8a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 16.4z"/><circle cx="12" cy="12.4" r="3.2"/>'),
- info:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>'),spark:sv('<path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'),
+ dots:sv('<circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/>'),trash:sv('<path d="M4.5 7h15M10 7V5.2c0-.7.5-1.2 1.2-1.2h1.6c.7 0 1.2.5 1.2 1.2V7M6.5 7l.9 11.3A2 2 0 0 0 9.4 20h5.2a2 2 0 0 0 2-1.7L17.5 7"/>'),env:sv('<rect x="3.6" y="5.6" width="16.8" height="12.8" rx="3.4"/><path d="M4.6 7.6l6.2 4.5a2 2 0 0 0 2.4 0l6.2-4.5"/>'),info:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>'),spark:sv('<path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'),
  phone:sv('<rect x="6.5" y="2.8" width="11" height="18.4" rx="3"/><path d="M10.5 18h3"/>'),key:sv('<circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5 19 4M16 7l2 2M14 9l1.5 1.5"/>'),
  wa:sv('<path d="M5 19l1-3.4A7.5 7.5 0 1 1 9 18.5z"/><path d="M9.5 9.2c.3 1.9 2.4 4 4.3 4.4l1-1-1.6-.8-.6.6c-.8-.3-1.6-1.1-1.9-1.9l.6-.6-.8-1.6z" style="stroke-width:1.2"/>')};
 const GLASSES='<svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-14 46 40)"><path d="M34 10h24l-2 17a10 10 0 0 1-20 0z"/><path d="M36 20h20" opacity=".5"/><path d="M46 37v20M38 58h16"/></g><g transform="rotate(14 74 40)"><path d="M62 10h24l-2 17a10 10 0 0 1-20 0z"/><path d="M64 20h20" opacity=".5"/><path d="M74 37v20M66 58h16"/></g><path d="M60 4v-2M53 6l-2-2M67 6l2-2"/></g></svg>';
 const ICON={platillos:'<path d="M4.6 16.6a7.4 7.4 0 0 1 14.8 0z"/><path d="M3.5 19.6h17"/><path d="M12 9.2V7.6"/><circle cx="12" cy="6.3" r="1.3"/>',tareas:'<rect x="3.8" y="3.8" width="16.4" height="16.4" rx="5.6"/><path d="M8.4 12.3l2.5 2.5 4.8-5"/>',super:'<path d="M6.4 8h11.2a1.2 1.2 0 0 1 1.2 1.3l-.7 8.6a2.4 2.4 0 0 1-2.4 2.1H8.3a2.4 2.4 0 0 1-2.4-2.1l-.7-8.6A1.2 1.2 0 0 1 6.4 8z"/><path d="M9 10.5V7.4a3 3 0 0 1 6 0v3.1"/>',gastos:'<rect x="3.6" y="6.4" width="16.8" height="13" rx="3.6"/><path d="M16.6 6.4V5.6a1.6 1.6 0 0 0-1.9-1.6L6.3 5.4a3 3 0 0 0-2.7 2.9"/><path d="M20.4 11h-3a2 2 0 0 0 0 4h3"/><circle cx="17.5" cy="13" r=".7" fill="currentColor" stroke="none"/>',detalles:'<rect x="3.6" y="5.6" width="16.8" height="12.8" rx="3.4"/><path d="M4.6 7.6l6.2 4.5a2 2 0 0 0 2.4 0l6.2-4.5"/>'};
-const TABS=[['platillos','Platillos'],['tareas','Tareas'],['super','Súper'],['gastos','Gastos'],['detalles','Detalles']];
+ICON.ideas='<path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>';
+const TABS=[['platillos','Menú'],['ideas','Ideas'],['tareas','Tareas'],['super','Súper'],['gastos','Gastos']];
 const ADD={platillos:['plato','Agregar platillo'],tareas:['tarea','Agregar tarea'],super:['extra','Agregar al súper'],gastos:['gasto','Agregar gasto']};
 
-const S={cenas:{},items:{},cfg:{},cur:null,tab:'platillos',plato:null,ideas:null,modal:null,mode:'cargando',confirm:false,inv:{fmt:'post',menu:true},refocus:null,up:{},gate:null,veg:false,seedN:0};
+const S={cenas:{},items:{},cfg:{},cur:null,tab:'platillos',plato:null,ideasT:'',view:null,modal:null,mode:'cargando',confirm:false,inv:{fmt:'post',menu:true},refocus:null,up:{},gate:null,veg:false,seedN:0};
 let sb=null,CASA=null,pending=false,invBlob=null,chan=null,deferredPrompt=null;
 const LS={get(k,d){try{const v=localStorage.getItem('nc.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('nc.'+k,JSON.stringify(v))}catch(e){}}};
 S.cur=LS.get('cur',null);const t0=LS.get('tab','platillos');if(TABS.some(x=>x[0]===t0))S.tab=t0;
@@ -159,37 +160,41 @@ function homeV(){
   ${rest.length?`<p class="label secl">Después</p>${rest.map(card).join('')}`:''}
   ${past.length?`<p class="label secl">Cenas pasadas</p>${past.map(card).join('')}`:''}`}
 
-function topV(title,back){return `<div class="top"><button class="ibtn" data-act="${back}" aria-label="Volver" style="color:var(--wine-text)">${I.back}</button><span class="brand">${esc(title)}</span></div>`}
+function topV(title,back,more){return `<div class="top"><button class="ibtn" data-act="${back}" aria-label="Volver" style="color:var(--wine-text)">${I.back}</button><span class="brand grow">${esc(title)}</span>${more?`<button class="ibtn" data-act="${more}" aria-label="Opciones" style="color:var(--ink)">${I.dots}</button>`:''}</div>`}
 
 function dishCard(p,sel,n){
   const likes=(p.la?1:0)+(p.lb?1:0),ings=its('ing').filter(g=>g.plato===p.id).length;
   return `<button class="dish${sel?' sel':''}" data-act="plato" data-id="${esc(p.id)}"><div class="pimg">${p.foto?`<img src="${blob(p.foto)}" alt="" loading="lazy">`:sv(ICON.platillos)}</div>
    <div class="db"><h4>${esc(p.nombre)}</h4><div class="meta">${sel?`<span class="badge gold">${I.check}En el menú</span>`:n>1?'<span class="badge">Opción</span>':''}${likes?`<span class="badge like">${I.heart}${likes}</span>`:''}<span class="badge">${ings} ingr.</span></div></div></button>`}
 
-function inspV(c){
-  if(!c.formato)return `<section class="insp"><div class="sh" style="margin-bottom:6px"><h3 style="font-size:26px">Inspiración</h3></div><p class="caption" style="margin-bottom:12px">Cuéntennos el estilo de la cena para sugerirles menú, cantidades y ambientación.</p><button class="btn tonal sm" data-act="editCena">${I.spark}Definir estilo</button></section>`;
-  const sc=scoreIdeas(c,S.seedN),tags=[lab(EJ.motivos,c.motivo),lab(EJ.formatos,c.formato),lab(EJ.ambientes,c.ambiente),lab(EJ.temporadas,temp(c)),(+c.personas||2)+' personas'].filter(Boolean);
+function sugeridoV(c,sc){
   const menu=TIEMPOS.map(([t])=>sc.find(x=>x.t===t&&!yaAgregada(x))).filter(Boolean);
-  return `<section class="insp"><div class="sh" style="margin-bottom:0"><h3 style="font-size:26px">Ideas para su cena</h3><button class="btn quiet sm" data-act="otraIdea" aria-label="Otras ideas">Otras</button></div>
-   <div class="tags">${tags.map(t=>`<span class="badge">${esc(t)}</span>`).join('')}</div>
+  if(!menu.length)return '';
+  return `<section class="insp" style="margin-top:0"><div class="sh" style="margin-bottom:4px"><h3 style="font-size:26px">Menú sugerido</h3><button class="btn quiet sm" data-act="otraIdea">Otras</button></div><p class="caption" style="margin-bottom:6px">Una idea por tiempo que no tengan todavía.</p>
    ${menu.map(x=>`<div class="sug"><div class="grow"><p class="label">${lab(TIEMPOS,x.t)}</p><h5>${esc(x.n)}</h5><p class="caption">${esc(x.d)}</p></div><button class="ibtn primary" style="width:40px;height:40px" data-act="addIdea" data-i="${x.i}" aria-label="Agregar ${esc(x.n)}">${I.plus}</button></div>`).join('')}
-   <div class="acts" style="justify-content:flex-start;margin-top:12px">${menu.length?`<button class="btn sm" data-act="addMenu">Agregar todo</button>`:''}<button class="btn tonal sm" data-act="ideas">${I.spark}Explorar ${IDEAS.length} ideas</button></div></section>`}
+   <div class="acts" style="justify-content:flex-start;margin-top:12px"><button class="btn sm" data-act="addMenu">Agregar los ${menu.length}</button></div></section>`}
 
 function platillosV(){
   const c=cena(),ps=its('plato'),el=new Set(elegidos().map(p=>p.id));
   return `<section class="ticket compact"><p class="kick">${esc(fFecha(c,1))}${c.hora?' · '+esc(fHora(c)):''}</p><h2>${esc(c.nombre)}</h2><span class="cd" data-cd="${esc(S.cur)}">${esc(cd(c))}</span>
-   <div class="trow"><div class="stepper"><button data-act="ppl" data-d="-1" aria-label="Menos personas">${I.minus}</button><span><b>${+c.personas||2}</b>personas</span><button data-act="ppl" data-d="1" aria-label="Más personas">${I.plus}</button></div></div></section>
-  ${ps.length<3?inspV(c):''}
+   <div class="trow"><div class="stepper"><button data-act="ppl" data-d="-1" aria-label="Menos personas">${I.minus}</button><span><b>${+c.personas||2}</b>personas</span><button data-act="ppl" data-d="1" aria-label="Más personas">${I.plus}</button></div><button class="btn glass sm" data-act="inv">${I.env}Invitar</button></div></section>
+  ${ps.length?'':`<div class="note" style="margin:14px 0 0">${I.spark}<span class="grow">¿No saben por dónde empezar? En <b>Ideas</b> hay un menú sugerido para su cena.</span><button class="btn tonal sm" data-act="tab" data-tab="ideas">Ver ideas</button></div>`}
   ${TIEMPOS.map(([t,l])=>{const r=ps.filter(p=>p.tiempo===t),ch=r.some(p=>el.has(p.id));
     const cap=r.length>1?(ch?`${r.length} opciones · ya eligieron`:`${r.length} opciones · elijan una`):r.length===1?'En el menú':'';
     return `<div class="tsh"><h3>${l}</h3><span class="caption">${cap}</span></div>${r.length?`<div class="grid2">${r.map(p=>dishCard(p,el.has(p.id),r.length)).join('')}<button class="addtile" data-act="add" data-k="plato" data-t="${t}">${I.plus}Otra opción</button></div>`
-     :`<div class="grid2"><button class="addtile" style="min-height:96px" data-act="add" data-k="plato" data-t="${t}">${I.plus}Agregar ${TLOW[t]}</button><button class="addtile" style="min-height:96px" data-act="ideas" data-t="${t}">${I.spark}Ver ideas</button></div>`}`}).join('')}
-  ${ps.length>=3?inspV(c):''}`}
+     :`<div class="grid2"><button class="addtile" style="min-height:96px" data-act="add" data-k="plato" data-t="${t}">${I.plus}Agregar ${TLOW[t]}</button><button class="addtile" style="min-height:96px" data-act="ideas" data-t="${t}">${I.spark}Ver ideas</button></div>`}`}).join('')}`}
 
-function ideasV(){
-  const c=cena(),t=S.ideas.t||'',sc=scoreIdeas(c,S.seedN).filter(x=>!t||x.t===t).filter(x=>x.sc>-50).slice(0,40);
-  return topV(c.nombre,'closeIdeas')+`<div class="dt"><p class="label">${esc([lab(EJ.motivos,c.motivo),lab(EJ.formatos,c.formato),lab(EJ.ambientes,c.ambiente),lab(EJ.temporadas,temp(c))].filter(Boolean).join(' · '))}</p><h1>Ideas</h1><p class="caption">Ordenadas por lo que mejor va con su cena. Al agregarlas llegan con sus ingredientes, ya ajustados a ${+c.personas||2} personas en el súper.</p></div>
-  <div class="filters">${[['','Todo'],...TIEMPOS].map(([k,l])=>`<button class="chip" data-act="ideaT" data-t="${k}" aria-pressed="${t===k}">${l}</button>`).join('')}<button class="chip" data-act="veg" aria-pressed="${S.veg}">${S.veg?I.check:''}Vegetariano</button></div>
+function ideasTabV(){
+  const c=cena(),t=S.ideasT||'';
+  if(!c.formato)return `<div class="dt"><h1>Ideas</h1><p class="caption">Cuéntennos el estilo de la cena (motivo, formato y ambiente) y les sugerimos menú, cantidades y ambientación.</p></div><div class="acts" style="justify-content:flex-start;margin:0 4px"><button class="btn" data-act="editCena">${I.spark}Definir estilo</button></div>`;
+  const all=scoreIdeas(c,S.seedN),sc=all.filter(x=>!t||x.t===t).filter(x=>x.sc>-50).slice(0,40),am=ambiente(c);
+  const tags=[lab(EJ.motivos,c.motivo),lab(EJ.formatos,c.formato),lab(EJ.ambientes,c.ambiente),lab(EJ.temporadas,temp(c)),(+c.personas||2)+' personas'].filter(Boolean);
+  return `<div class="dt"><h1>Ideas</h1><div class="meta" style="margin-top:10px">${tags.map(x=>`<span class="badge">${esc(x)}</span>`).join('')}<button class="chip" style="height:26px;font-size:12px" data-act="editCena">${I.edit}Cambiar estilo</button></div></div>
+  ${sugeridoV(c,all)}
+  <section class="card" style="margin-top:14px"><div class="sh"><h3>Para ${+c.personas||2} personas</h3></div><p class="caption">Cantidades de referencia para no quedarse cortos.</p><div class="guide">${guia(c).map(([v,u,h])=>`<div><b>${esc(v)}</b><span>${esc(u)} · ${esc(h)}</span></div>`).join('')}</div></section>
+  <section class="card"><div class="sh"><h3>Ambientación</h3></div><dl class="kv"><dt>Dress code</dt><dd>${esc(c.dress||am.dress)}</dd><dt>Música</dt><dd>${esc(am.musica)}</dd><dt>Mesa</dt><dd>${esc(am.deco)}</dd></dl></section>
+  <div class="tsh"><h3>Todas las ideas</h3><span class="caption">Ordenadas para su cena</span></div>
+  <div class="filters">${[['','Todo'],...TIEMPOS].map(([k,l])=>`<button class="chip" data-act="ideaT" data-t="${k}" aria-pressed="${(S.ideasT||'')===k}">${l}</button>`).join('')}<button class="chip" data-act="veg" aria-pressed="${S.veg}">${S.veg?I.check:''}Vegetariano</button></div>
   ${sc.map(x=>{const ya=yaAgregada(x);return `<article class="idea"><div class="top2"><div class="grow"><p class="label">${lab(TIEMPOS,x.t)}</p><h4>${esc(x.n)}</h4></div><button class="btn ${ya?'quiet':'tonal'} sm" data-act="addIdea" data-i="${x.i}" ${ya?'disabled':''}>${ya?I.check+'Agregado':I.plus+'Agregar'}</button></div>
    <p class="caption">${esc(x.d)}</p><div class="meta">${[...x.g].map(g=>TAGS[g]?`<span class="badge">${TAGS[g]}</span>`:'').join('')}<span class="badge">Receta para ${x.por}</span></div>
    <details><summary>${x.ing.length} ingredientes</summary><ul>${x.ing.map(g=>`<li><span>${esc(g.n)}</span><span class="num caption">${esc(qty(g.c,g.u))}</span></li>`).join('')}</ul></details></article>`}).join('')||'<p class="empty">No hay ideas con esos filtros.</p>'}`}
@@ -201,7 +206,7 @@ function platoV(){
   const hero=up?`<div class="dhero" style="display:grid;place-items:center"><span class="caption">Subiendo foto…</span></div>`
    :p.foto?`<div class="dhero"><img src="${blob(p.foto)}" alt="Foto de referencia: ${esc(p.nombre)}"><div class="acts"><label class="btn glass sm">Cambiar${pick}</label><button class="btn glass sm" data-act="quitaFoto" data-id="${esc(p.id)}">Quitar</button></div></div>`
    :`<label class="dhero empty">${I.cam}Agregar foto de referencia${pick}</label>`;
-  return topV(c.nombre,'closePlato')+hero+`<div class="dt"><p class="label">${tl}${r.length>1?` · ${r.length} opciones`:''}</p><h1>${esc(p.nombre)}</h1></div>
+  return topV(c.nombre,'closePlato','opPlato')+hero+`<div class="dt"><p class="label">${tl}${r.length>1?` · ${r.length} opciones`:''}</p><h1>${esc(p.nombre)}</h1></div>
   <div class="dact">${r.length>1?`<button class="btn ${sel?'gold':''}" data-act="elegir" data-id="${esc(p.id)}">${sel?I.check+'En el menú':'Elegir para el menú'}</button>`:`<span class="badge gold" style="height:34px;padding:0 14px;font-size:13px">${I.check}En el menú</span>`}
    <button class="chip" data-act="like" data-w="la" data-id="${esc(p.id)}" aria-pressed="${!!p.la}">${I.heart}${esc(n.a)}</button><button class="chip" data-act="like" data-w="lb" data-id="${esc(p.id)}" aria-pressed="${!!p.lb}">${I.heart}${esc(n.b)}</button></div>
   <section class="card"><div class="sh"><h3>Ingredientes</h3><select class="chip" data-ch="porc" data-id="${esc(p.id)}" aria-label="Porciones de la receta">${opts(Array.from({length:12},(_,i)=>[String(i+1),`Receta para ${i+1}`]),String(+p.porciones||2))}</select></div>
@@ -209,8 +214,7 @@ function platoV(){
    ${ings.map(g=>`<div class="ingr"><span>${esc(g.nombre)}</span><span class="num">${esc(qty(g.unidad==='al gusto'?0:g.cant*f,g.unidad))}${f!==1&&g.unidad!=='al gusto'&&+g.cant?`<small>receta: ${esc(qty(+g.cant,g.unidad))}</small>`:''}</span><button class="ibtn" data-act="del" data-id="${esc(g.id)}" aria-label="Borrar ${esc(g.nombre)}">${I.x}</button>
     <div class="meta"><select class="chip" data-ch="pas" data-id="${esc(g.id)}" aria-label="Pasillo">${opts(PASILLOS,g.pasillo||'Otros')}</select><button class="chip" data-act="casa" data-id="${esc(g.id)}" aria-pressed="${!!g.casa}">${g.casa?I.check:''}Ya lo tenemos</button></div></div>`).join('')||'<p class="caption">Aún no hay ingredientes. Lo que agreguen aquí aparece solo en la lista del súper.</p>'}
    <button class="ghostrow" data-act="add" data-k="ing">${I.plus}Agregar ingrediente</button></section>
-  <section class="card"><div class="sh"><h3>Notas o receta</h3></div><textarea class="field area" data-ch="notas" data-id="${esc(p.id)}" placeholder="Pasos, tiempos de horno, link de la receta…">${esc(p.notas||'')}</textarea></section>
-  <div class="foot">${S.confirm?`<span class="caption" style="align-self:center">¿Eliminar este platillo?</span><button class="btn sm" data-act="delPlato" data-id="${esc(p.id)}">Eliminar</button><button class="btn quiet sm" data-act="noDel">Cancelar</button>`:`<button class="btn quiet sm" data-act="askDel">Eliminar platillo</button>`}</div>`}
+  <section class="card"><div class="sh"><h3>Notas o receta</h3></div><textarea class="field area" data-ch="notas" data-id="${esc(p.id)}" placeholder="Pasos, tiempos de horno, link de la receta…">${esc(p.notas||'')}</textarea></section>`}
 
 function tareasV(){
   const t=its('tarea'),dn=t.filter(x=>x.hecho).length;
@@ -243,25 +247,24 @@ function gastosV(){
   <section class="card"><div class="sh"><h3>Otros gastos</h3></div>${m.otros.length?m.otros.slice().reverse().map(x=>`<div class="row"><span class="grow">${esc(x.concepto)}<span class="sub">${esc(x.cat||'Otros')}</span></span><span class="num">${mxn(+x.monto)}</span><button class="ibtn" data-act="del" data-id="${esc(x.id)}" aria-label="Borrar gasto">${I.x}</button></div>`).join(''):'<p class="caption">Lo que no viene del súper: decoración, flores, vino comprado aparte…</p>'}
    <button class="ghostrow" data-act="add" data-k="gasto">${I.plus}Agregar gasto</button></section>`}
 
-function detallesV(){
-  const c=cena(),n=N(),t=its('tarea'),dn=t.filter(x=>x.hecho).length,m=money(),ok=m.got.length,tiem=new Set(elegidos().map(p=>p.tiempo)).size,am=ambiente(c);
-  const st=(tab,big,l,p)=>`<button class="stat" data-act="tab" data-tab="${tab}"><b>${big}</b><p class="caption">${l}</p>${p==null?'':`<div class="bar"><i style="width:${p}%"></i></div>`}</button>`;
-  const kv=[['Fecha',esc(fFecha(c,1)+(c.hora?' · '+fHora(c):''))],c.lugar?['Lugar',esc(c.lugar)]:null,['Personas',String(+c.personas||2)],c.motivo?['Estilo',esc([lab(EJ.motivos,c.motivo),lab(EJ.formatos,c.formato),lab(EJ.ambientes,c.ambiente),lab(EJ.temporadas,temp(c))].filter(Boolean).join(' · '))]:null,c.playlist?['Playlist',/^https:\/\//.test(c.playlist)?`<a href="${esc(c.playlist)}" target="_blank" rel="noopener">Abrir playlist</a>`:esc(c.playlist)]:null,c.dress?['Dress code',esc(c.dress)]:null,c.nota?['Nota',esc(c.nota)]:null].filter(Boolean);
+function invV(){
+  const c=cena(),n=N();
   const msg=`¡Estás invitad@! 🍷 ${c.nombre} — ${fFecha(c)}${c.hora?', '+fHora(c):''}${c.lugar?', en '+c.lugar:''}. Con cariño, ${n.a} y ${n.b}.`;
-  return `<section class="stats">${st('platillos',`${tiem}/4`,'tiempos del menú',pct(tiem,4))}${st('tareas',`${dn}/${t.length}`,'tareas listas',pct(dn,t.length))}${st('super',`${ok}/${m.buy.length}`,'en el carrito',pct(ok,m.buy.length))}${st('gastos',mxn(m.tot),m.pres?`de ${mxn(m.pres)}`:'gastado',m.pres?pct(m.tot,m.pres):null)}</section>
-  <section class="card"><div class="sh"><h3>La cena</h3><button class="btn tonal sm" data-act="editCena">${I.edit}Editar</button></div><dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>
-  <section class="card"><div class="sh"><h3>Para ${+c.personas||2} personas</h3></div><p class="caption">Cantidades de referencia para no quedarse cortos.</p><div class="guide">${guia(c).map(([v,u,h])=>`<div><b>${esc(v)}</b><span>${esc(u)} · ${esc(h)}</span></div>`).join('')}</div></section>
-  <section class="card"><div class="sh"><h3>Ambientación</h3></div><dl class="kv"><dt>Dress code</dt><dd>${esc(c.dress||am.dress)}</dd><dt>Música</dt><dd>${esc(am.musica)}</dd><dt>Mesa</dt><dd>${esc(am.deco)}</dd></dl></section>
-  <section class="card"><div class="sh"><h3>Invitación</h3></div><div class="invbox"><canvas id="inv" width="1080" height="1350" aria-label="Vista previa de la invitación"></canvas>
+  return topV(c.nombre,'closeInv')+`<div class="dt"><h1>Invitación</h1><p class="caption">Se arma sola con la fecha, el lugar y el menú elegido.</p></div>
+  <section class="card"><div class="invbox"><canvas id="inv" width="1080" height="1350" aria-label="Vista previa de la invitación"></canvas>
    <div class="invctl"><div class="opts" role="group" aria-label="Formato"><button class="chip" data-act="fmt" data-v="post" aria-pressed="${S.inv.fmt==='post'}">Mensaje 4:5</button><button class="chip" data-act="fmt" data-v="story" aria-pressed="${S.inv.fmt==='story'}">Estado 9:16</button><button class="chip" data-act="invmenu" aria-pressed="${S.inv.menu}">${S.inv.menu?I.check:''}Con menú</button></div>
    <button class="btn block" data-act="shareInv">${navigator.canShare?I.share+'Compartir imagen':I.down+'Descargar imagen'}</button>
    <a class="btn wa block" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I.wa}Abrir WhatsApp con texto</a>
-   <p class="caption">${navigator.canShare?'Compartir abre el menú del celular para mandarla directo por WhatsApp.':'Descarguen la imagen y adjúntenla en el chat.'}</p></div></div></section>
-  <div class="foot">${S.confirm?`<span class="caption" style="align-self:center;margin-right:4px">¿Eliminar esta cena y todo su contenido?</span><button class="btn sm" data-act="delCena">Eliminar</button><button class="btn quiet sm" data-act="noDel">Cancelar</button>`:`<button class="btn quiet sm" data-act="tplCena">${I.copy}Usar como plantilla</button><button class="btn quiet sm" data-act="askDel">Eliminar cena</button>`}</div>`}
+   <button class="btn quiet sm" data-act="editCena">${I.edit}Editar datos de la cena</button></div></div></section>`}
 
 function modalV(){
   const m=S.modal,end=(ok,cancel='Cancelar')=>`<div class="end full"><button type="button" class="btn quiet" data-act="close">${cancel}</button><button class="btn">${ok}</button></div>`,sh=(t,body)=>`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(t)}"><h3>${t}</h3>${body}</div>`;
   if(m.t==='pareja'){const n=S.cfg.pareja||{};return sh('¿Cómo se llaman?',`<form data-form="pareja" class="fgrid">${L('Tú',`<input class="field" type="text" name="a" value="${esc(n.a||'')}" placeholder="Tu nombre" required>`)}${L('Ella',`<input class="field" type="text" name="b" value="${esc(n.b||'')}" placeholder="Su nombre" required>`)}${end('Guardar')}</form>`)}
+  const mrow=(act,ic,t,sub,danger)=>`<button class="${danger?'danger':''}" data-act="${act}">${ic}<span class="grow">${t}${sub?`<small>${sub}</small>`:''}</span></button>`;
+  if(m.t==='opciones'){const c=cena();if(m.confirm)return sh('¿Eliminar la cena?',`<p class="caption sub">Se borra «${esc(c.nombre)}» con sus platillos, tareas, súper y gastos. No se puede deshacer.</p><div class="end"><button class="btn quiet" data-act="close">Cancelar</button><button class="btn danger" data-act="delCena">Eliminar cena</button></div>`);
+    return sh(esc(c.nombre),`<div class="mlist">${mrow('editCena',I.edit,'Editar detalles','Fecha, personas, estilo, presupuesto')}${mrow('inv',I.env,'Invitación','Imagen para mandar por WhatsApp')}${mrow('tplCena',I.copy,'Usar como plantilla','Nueva cena con este menú y tareas')}${mrow('askDelCena',I.trash,'Eliminar cena','',1)}</div><div class="end"><button class="btn quiet" data-act="close">Cerrar</button></div>`)}
+  if(m.t==='opPlato'){const p=S.items[S.plato]||{};if(m.confirm)return sh('¿Eliminar el platillo?',`<p class="caption sub">Se borra «${esc(p.nombre)}» con sus ingredientes. No se puede deshacer.</p><div class="end"><button class="btn quiet" data-act="close">Cancelar</button><button class="btn danger" data-act="delPlato" data-id="${esc(S.plato)}">Eliminar platillo</button></div>`);
+    return sh(esc(p.nombre),`<div class="mlist">${mrow('askDelPlato',I.trash,'Eliminar platillo','',1)}</div><div class="end"><button class="btn quiet" data-act="close">Cerrar</button></div>`)}
   if(m.t==='ajustes')return sh('Este dispositivo',`<p class="caption sub">Están conectados a su casa. Para entrar desde otro celular usen el mismo código.</p><div class="end"><button class="btn quiet" data-act="close">Cerrar</button><button class="btn tonal" data-act="salir">Salir en este dispositivo</button></div>`);
   if(m.t==='plato')return sh('Nuevo platillo',`<p class="caption sub">Pueden agregar varias opciones por tiempo y luego elegir una.</p><form data-form="plato" class="fgrid">${L('Nombre',`<input class="field" type="text" name="nombre" placeholder="Ej. Risotto de hongos" required autocomplete="off">`,1)}${L('Tiempo',radios('tiempo',TIEMPOS,m.tiempo||'fuerte'),1)}${L('La receta rinde',`<select class="field" name="porciones">${opts(Array.from({length:12},(_,i)=>[String(i+1),`${i+1} ${i?'porciones':'porción'}`]),'2')}</select>`,1)}${end('Crear platillo')}</form>`);
   if(m.t==='ing'){const p=S.items[S.plato]||{};return sh('Agregar ingrediente',`<p class="caption sub">${esc(p.nombre||'')} · receta para ${+p.porciones||2}. Pueden agregar varios seguidos.</p><form data-form="ing" class="fgrid">${L('Ingrediente',`<input class="field" type="text" name="nombre" placeholder="Ej. Filete de salmón" required autocomplete="off">`,1)}${L('Cantidad',`<input class="field" type="number" name="cant" step="any" min="0" inputmode="decimal" placeholder="Ej. 400">`)}${L('Unidad',`<select class="field" name="unidad">${opts(UNIDADES,m.unidad||'pz')}</select>`)}${L('Pasillo del súper',`<select class="field" name="pasillo">${opts(PASILLOS,m.pasillo||'Frutas y verduras')}</select>`,1)}<div class="end full"><button type="button" class="btn quiet" data-act="close">Listo</button><button class="btn">${I.plus}Agregar</button></div></form>`)}
@@ -295,14 +298,14 @@ function render(){
   if(S.plato&&!S.items[S.plato])S.plato=null;
   if(!S.cur)a.innerHTML=homeV();
   else if(!cena())a.innerHTML='<p class="empty">Cargando…</p>';
-  else if(S.ideas)a.innerHTML=ideasV();
+  else if(S.view==='inv')a.innerHTML=invV();
   else if(S.plato)a.innerHTML=platoV();
-  else a.innerHTML=topV('Mis cenas','back')+({platillos:platillosV,tareas:tareasV,super:superV,gastos:gastosV,detalles:detallesV}[S.tab]||platillosV)();
-  const tb=$('#tabs');tb.hidden=!cena();const fab=S.ideas?null:S.plato?['ing','Agregar ingrediente']:ADD[S.tab];
-  tb.innerHTML=cena()?`<div class="dock">${TABS.map(([k,l])=>`<button data-act="tab" data-tab="${k}" ${S.tab===k&&!S.ideas?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><span>${l}</span></button>`).join('')}</div>${fab?`<button class="fab" data-act="add" data-k="${fab[0]}" aria-label="${fab[1]}" title="${fab[1]}">${I.plus}</button>`:''}`:'';
+  else a.innerHTML=topV('Mis cenas','back','more')+({platillos:platillosV,ideas:ideasTabV,tareas:tareasV,super:superV,gastos:gastosV}[S.tab]||platillosV)();
+  const tb=$('#tabs');tb.hidden=!cena();const fab=S.view?null:S.plato?['ing','Agregar ingrediente']:ADD[S.tab];
+  tb.innerHTML=cena()?`<div class="dock">${TABS.map(([k,l])=>`<button data-act="tab" data-tab="${k}" ${S.tab===k&&!S.view?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><span>${l}</span></button>`).join('')}</div>${fab?`<button class="fab" data-act="add" data-k="${fab[0]}" aria-label="${fab[1]}" title="${fab[1]}">${I.plus}</button>`:''}`:'';
   const mo=$('#modal'),had=mo.dataset.k;const k=S.modal?S.modal.t+(S.modal.step||''):'';mo.innerHTML=S.modal?modalV():'';mo.dataset.k=k;
   if(S.modal&&had!==k){const f=mo.querySelector('input[type=text],input[type=number]');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus(),60)}
-  if(cena()&&!S.plato&&!S.ideas&&S.tab==='detalles')drawInv();
+  if(cena()&&S.view==='inv')drawInv();
   if(S.refocus){const el=document.querySelector(S.refocus);if(el)el.focus({preventScroll:true});S.refocus=null}
 }
 
@@ -361,18 +364,23 @@ function copyFrom(src,dst){let o=Date.now();const ids={};
   its('tarea',src).forEach(t=>put('items',uid(),{cena:dst,tipo:'tarea',texto:t.texto,fase:t.fase,quien:t.quien,hecho:false,o:o++}));
   its('plato',src).forEach(p=>{const id=uid();ids[p.id]=id;put('items',id,{cena:dst,tipo:'plato',tiempo:p.tiempo,nombre:p.nombre,porciones:p.porciones||2,elegido:!!p.elegido,foto:p.foto||'',notas:p.notas||'',o:o++})});
   its('ing',src).forEach(g=>{if(ids[g.plato])put('items',uid(),{cena:dst,tipo:'ing',plato:ids[g.plato],nombre:g.nombre,cant:g.cant,unidad:g.unidad,pasillo:g.pasillo,casa:false,o:o++})})}
-const go=(tab)=>{S.tab=tab;S.plato=null;S.ideas=null;S.confirm=false;remember();render();scrollTo({top:0})};
+const go=(tab)=>{S.tab=tab;S.plato=null;S.view=null;S.confirm=false;remember();render();scrollTo({top:0})};
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,it=id&&S.items[id];
   if(a==='open'){S.cur=id;go('platillos')}
-  else if(a==='back'){S.cur=null;S.plato=null;S.ideas=null;S.confirm=false;remember();render();scrollTo({top:0})}
+  else if(a==='back'){S.cur=null;S.plato=null;S.view=null;S.confirm=false;remember();render();scrollTo({top:0})}
   else if(a==='tab')go(b.dataset.tab);
   else if(a==='plato'){S.plato=id;S.confirm=false;render();scrollTo({top:0})}
   else if(a==='closePlato'){S.plato=null;S.confirm=false;render()}
-  else if(a==='ideas'){S.ideas={t:b.dataset.t||''};render();scrollTo({top:0})}
-  else if(a==='closeIdeas'){S.ideas=null;render()}
-  else if(a==='ideaT'){S.ideas.t=b.dataset.t;render()}
+  else if(a==='ideas'){S.ideasT=b.dataset.t||'';go('ideas')}
+  else if(a==='ideaT'){S.ideasT=b.dataset.t;render()}
+  else if(a==='more'){S.modal={t:'opciones'};render()}
+  else if(a==='opPlato'){S.modal={t:'opPlato'};render()}
+  else if(a==='askDelCena'){S.modal={t:'opciones',confirm:1};render()}
+  else if(a==='askDelPlato'){S.modal={t:'opPlato',confirm:1};render()}
+  else if(a==='inv'){S.modal=null;S.view='inv';S.plato=null;render();scrollTo({top:0})}
+  else if(a==='closeInv'){S.view=null;render()}
   else if(a==='veg'){S.veg=!S.veg;render()}
   else if(a==='otraIdea'){S.seedN++;render()}
   else if(a==='addIdea'){addIdea(IDEAS[+b.dataset.i])}
@@ -393,14 +401,14 @@ document.addEventListener('click',e=>{
   else if(a==='who'&&it)upd('items',id,{quien:{ambos:'a',a:'b',b:'ambos'}[it.quien||'ambos']});
   else if(a==='casa'&&it)upd('items',id,{casa:!it.casa});
   else if(a==='del'&&it)del('items',id);
-  else if(a==='delPlato'&&it){its('ing').filter(g=>g.plato===id).forEach(g=>del('items',g.id));S.plato=null;S.confirm=false;del('items',id);toast('Platillo eliminado')}
+  else if(a==='delPlato'&&it){its('ing').filter(g=>g.plato===id).forEach(g=>del('items',g.id));S.plato=null;S.modal=null;del('items',id);toast('Platillo eliminado')}
   else if(a==='like'&&it)upd('items',id,{[b.dataset.w]:!it[b.dataset.w]});
   else if(a==='elegir'&&it){if(it.elegido)upd('items',id,{elegido:false});else{its('plato').filter(p=>p.tiempo===it.tiempo&&p.id!==id&&p.elegido).forEach(p=>upd('items',p.id,{elegido:false}));upd('items',id,{elegido:true});toast('Agregado al menú')}}
   else if(a==='quitaFoto'&&it)upd('items',id,{foto:''});
   else if(a==='seed')seed(S.cur,cena());
   else if(a==='askDel'){S.confirm=true;render()}
   else if(a==='noDel'){S.confirm=false;render()}
-  else if(a==='delCena'){const cid=S.cur;Object.entries(S.items).filter(([,x])=>x.cena===cid).forEach(([k])=>del('items',k));S.cur=null;S.confirm=false;remember();del('cenas',cid)}
+  else if(a==='delCena'){const cid=S.cur;Object.entries(S.items).filter(([,x])=>x.cena===cid).forEach(([k])=>del('items',k));S.cur=null;S.modal=null;S.view=null;remember();del('cenas',cid);toast('Cena eliminada')}
   else if(a==='fmt'){S.inv.fmt=b.dataset.v;render()}
   else if(a==='invmenu'){S.inv.menu=!S.inv.menu;render()}
   else if(a==='shareInv')shareInv();
