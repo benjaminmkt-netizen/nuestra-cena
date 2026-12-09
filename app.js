@@ -288,7 +288,8 @@ function modalV(){
     if(st===2)return sh('¿Cómo será?',dots+`<form data-form="w2" class="fgrid">${L('Formato',radios('formato',EJ.formatos.map(x=>[x[0],x[1]]),d.formato||'e'),1)}<p class="caption full" style="margin-top:-6px">${EJ.formatos.map(x=>`<b>${x[1]}:</b> ${x[2]}`).join(' · ')}</p>${L('Ambiente',radios('ambiente',EJ.ambientes,d.ambiente||'c'),1)}${nav('Siguiente')}</form>`);
     const others=Object.entries(S.cenas);
     return sh('¿Cuándo y cuántos?',dots+`<form data-form="w3" class="fgrid">${dateF(d.fecha)}${horaF(d.hora||'20:00',d.formato)}${persF(+d.personas||2)}${L('Lugar',`<input class="field" type="text" name="lugar" value="${esc(d.lugar||'')}" placeholder="Nuestra casa">`,1)}
-     ${L('Empezar con',`<select class="field" name="tpl">${opts([['sug','Tareas sugeridas para '+lab(EJ.motivos,d.motivo).toLowerCase()],['','Sin tareas'],...others.map(([id,o])=>['c:'+id,'Copia de '+o.nombre])],m.from?'c:'+m.from:'sug')}</select>`,1)}<p class="caption full">La temporada se toma de la fecha para sugerir platillos de temporada.</p>${nav('Crear cena')}</form>`)}
+     ${m.from&&S.cenas[m.from]?`<label class="switch full"><span class="grow"><b>Copiar platillos y tareas</b><span class="caption">De «${esc(S.cenas[m.from].nombre)}», con las tareas sin palomear.</span></span><input type="checkbox" name="tpl" value="c:${esc(m.from)}" checked><i></i></label>`
+      :(()=>{const ts=tareasSug(d);return `<label class="switch full"><span class="grow"><b>Armar mi lista de tareas</b><span class="caption">${esc(ts.slice(0,2).join(', '))}${ts.length>2?` y ${ts.length-2} más`:''}. Las pueden editar después.</span></span><input type="checkbox" name="tpl" value="sug" checked><i></i></label>`})()}${nav('Crear cena')}</form>`)}
   const c=S.cenas[m.id]||{};
   return sh('Detalles de la cena',`<form data-form="cena" class="fgrid">
   ${L('Nombre',`<input class="field" type="text" name="nombre" value="${esc(c.nombre||'')}" required>`,1)}
@@ -368,8 +369,9 @@ document.addEventListener('error',e=>{const t=e.target;if(t&&t.matches&&t.matche
 /* ---------- acciones ---------- */
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2400)}
 function addItem(d){const id=uid();put('items',id,{cena:S.cur,o:Date.now(),...d});return id}
-function seed(cid,c){const T=NC_TAREAS,set=[T.base,T.motivo[c.motivo],T.formato[c.formato],T.ambiente[c.ambiente]].filter(Boolean);let o=Date.now();const seen=new Set();
-  for(const[f]of FASES)for(const s of set)for(const t of(s[f]||[]))if(!seen.has(t)){seen.add(t);put('items',uid(),{cena:cid,tipo:'tarea',texto:t,fase:f,quien:'ambos',hecho:false,o:o++})}}
+function tareasSug(c,withFase){const T=NC_TAREAS,set=[T.motivo[c.motivo],T.formato[c.formato],T.ambiente[c.ambiente],T.base].filter(Boolean),out=[],seen=new Set();
+  for(const s of set)for(const[f]of FASES)for(const t of(s[f]||[]))if(!seen.has(t)){seen.add(t);out.push(withFase?[t,f]:t)}return out}
+function seed(cid,c){let o=Date.now();const all=tareasSug(c,1);for(const[f]of FASES)for(const[t,ff]of all)if(ff===f)put('items',uid(),{cena:cid,tipo:'tarea',texto:t,fase:f,quien:'ambos',hecho:false,o:o++})}
 function copyFrom(src,dst){let o=Date.now();const ids={};
   its('tarea',src).forEach(t=>put('items',uid(),{cena:dst,tipo:'tarea',texto:t.texto,fase:t.fase,quien:t.quien,hecho:false,o:o++}));
   its('plato',src).forEach(p=>{const id=uid();ids[p.id]=id;put('items',id,{cena:dst,tipo:'plato',tiempo:p.tiempo,nombre:p.nombre,porciones:p.porciones||2,elegido:!!p.elegido,foto:p.foto||'',notas:p.notas||'',o:o++})});

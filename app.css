@@ -64,3 +64,11 @@ html{background:var(--bg)}
 .pv{flex:1;font-size:16px;font-weight:600;color:var(--ink)}
 .pchev{font-size:13px;font-weight:600;color:var(--wine-text)}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;border:0;font-size:16px}
+.switch,.fgrid label.switch{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--surface-2);cursor:pointer}
+.switch b{display:block;font-weight:600;font-size:15px;margin-bottom:2px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch i{flex:none;width:50px;height:30px;border-radius:999px;background:var(--ink-3);position:relative;transition:background .2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked+i{background:var(--wine)}
+.switch input:checked+i::after{transform:translateX(20px)}
+.switch input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
