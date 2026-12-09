@@ -64,3 +64,9 @@ html{background:var(--bg)}
 .pv{flex:1;font-size:16px;font-weight:600;color:var(--ink)}
 .pchev{font-size:13px;font-weight:600;color:var(--wine-text)}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;border:0;font-size:16px}
+.pstep{display:flex;align-items:center;gap:14px;height:58px;margin-top:6px;padding:0 6px;border-radius:16px;background:var(--surface-2)}
+.pstep button{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--surface);color:var(--wine-text);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px rgba(38,18,26,.12);transition:transform .12s}
+.pstep button:active{transform:scale(.92)}
+.pstep button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.pstep b{font:400 32px/1 var(--serif);min-width:40px;text-align:right}
+.pstep span{flex:1;font-size:15px;font-weight:600;color:var(--ink-2)}
