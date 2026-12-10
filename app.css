@@ -102,3 +102,11 @@ html[data-dir=fade]::view-transition-new(root){animation:vt-fade-in .24s ease bo
 .ticket.feat{transition:transform .15s}.ticket.feat:active,.ecard:active,.dish:active{transform:scale(.98)}
 /* sin rebote elástico: la barra flotante no se despega del fondo */
 html,body{overscroll-behavior-y:none}
+.irow{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 0;border:0;border-bottom:1px solid var(--hair);background:none;text-align:left;cursor:pointer;font:500 15px/1.3 var(--sans);color:var(--ink)}
+.irow .num{color:var(--ink-2);font-weight:500}
+.irow svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--ink-3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.irow .badge{height:20px;font-size:11px;margin-left:6px;vertical-align:1px}
+.irow.fresh{animation:fresh .5s ease}
+@keyframes fresh{from{background:var(--gold-tint)}}
+.qadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.sh h3 .caption{font:600 14px/1 var(--sans);color:var(--ink-3);margin-left:4px;vertical-align:middle}
