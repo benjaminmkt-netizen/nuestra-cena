@@ -376,15 +376,23 @@ function copyFrom(src,dst){let o=Date.now();const ids={};
   its('tarea',src).forEach(t=>put('items',uid(),{cena:dst,tipo:'tarea',texto:t.texto,fase:t.fase,quien:t.quien,hecho:false,o:o++}));
   its('plato',src).forEach(p=>{const id=uid();ids[p.id]=id;put('items',id,{cena:dst,tipo:'plato',tiempo:p.tiempo,nombre:p.nombre,porciones:p.porciones||2,elegido:!!p.elegido,foto:p.foto||'',notas:p.notas||'',o:o++})});
   its('ing',src).forEach(g=>{if(ids[g.plato])put('items',uid(),{cena:dst,tipo:'ing',plato:ids[g.plato],nombre:g.nombre,cant:g.cant,unidad:g.unidad,pasillo:g.pasillo,casa:false,o:o++})})}
+const reduceMo=matchMedia('(prefers-reduced-motion: reduce)');
+function transition(dir,update,pair){
+  const scroll=()=>scrollTo({top:0});
+  if(!document.startViewTransition||reduceMo.matches){update();scroll();if(!reduceMo.matches&&dir&&dir!=='fade'){const a=$('#app');a.classList.remove('anim-fwd','anim-back');void a.offsetWidth;a.classList.add('anim-'+dir)}return}
+  const de=document.documentElement;de.dataset.dir=dir||'fade';
+  if(pair&&pair[0])pair[0].style.viewTransitionName=pair[2];
+  let t;try{t=document.startViewTransition(()=>{update();scroll();if(pair){const n=document.querySelector(pair[1]);if(n)n.style.viewTransitionName=pair[2]}})}catch(e){update();scroll();return}
+  t.finished.finally(()=>{document.querySelectorAll('[style*="view-transition-name"]').forEach(e=>e.style.viewTransitionName='');delete de.dataset.dir})}
 const go=(tab)=>{S.tab=tab;S.plato=null;S.view=null;S.confirm=false;remember();render();scrollTo({top:0})};
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,it=id&&S.items[id];
-  if(a==='open'){S.cur=id;go('platillos')}
-  else if(a==='back'){S.cur=null;S.plato=null;S.view=null;S.confirm=false;remember();render();scrollTo({top:0})}
-  else if(a==='tab')go(b.dataset.tab);
-  else if(a==='plato'){S.plato=id;S.confirm=false;render();scrollTo({top:0})}
-  else if(a==='closePlato'){S.plato=null;S.confirm=false;render()}
+  if(a==='open'){transition('fwd',()=>{S.cur=id;S.tab='platillos';S.plato=null;S.view=null;remember();render()},[b,'.ticket.compact','cena-card'])}
+  else if(a==='back'){const cid=S.cur;transition('back',()=>{S.cur=null;S.plato=null;S.view=null;remember();render()},[$('.ticket.compact'),`[data-act=open][data-id="${CSS.escape(cid||'')}"]`,'cena-card'])}
+  else if(a==='tab'){if(b.dataset.tab===S.tab&&!S.plato&&!S.view)scrollTo({top:0,behavior:'smooth'});else transition('fade',()=>{S.tab=b.dataset.tab;S.plato=null;S.view=null;remember();render()})}
+  else if(a==='plato'){transition('fwd',()=>{S.plato=id;render()},[b.querySelector('.pimg'),'.dhero','plato-img'])}
+  else if(a==='closePlato'){const pid=S.plato;transition('back',()=>{S.plato=null;render()},[$('.dhero'),`.dish[data-id="${CSS.escape(pid||'')}"] .pimg`,'plato-img'])}
   else if(a==='ideas'){S.ideasT=b.dataset.t||'';go('ideas')}
   else if(a==='ideaT'){S.ideasT=b.dataset.t;render()}
   else if(a==='qpick'){const f=b.closest('form'),inp=f&&f.querySelector(`input[name=${b.dataset.n}]`);if(inp){inp.value=b.dataset.v;syncPick(inp)}}
@@ -392,8 +400,8 @@ document.addEventListener('click',e=>{
   else if(a==='opPlato'){S.modal={t:'opPlato'};render()}
   else if(a==='askDelCena'){S.modal={t:'opciones',confirm:1};render()}
   else if(a==='askDelPlato'){S.modal={t:'opPlato',confirm:1};render()}
-  else if(a==='inv'){S.modal=null;S.view='inv';S.plato=null;render();scrollTo({top:0})}
-  else if(a==='closeInv'){S.view=null;render()}
+  else if(a==='inv'){S.modal=null;transition('fwd',()=>{S.view='inv';S.plato=null;render()})}
+  else if(a==='closeInv'){transition('back',()=>{S.view=null;render()})}
   else if(a==='veg'){S.veg=!S.veg;render()}
   else if(a==='otraIdea'){S.seedN++;render()}
   else if(a==='addIdea'){addIdea(IDEAS[+b.dataset.i])}

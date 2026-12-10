@@ -72,3 +72,31 @@ html{background:var(--bg)}
 .switch input:checked+i{background:var(--wine)}
 .switch input:checked+i::after{transform:translateX(20px)}
 .switch input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+/* transiciones entre pantallas */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.34s;animation-timing-function:cubic-bezier(.22,.8,.22,1)}
+html[data-dir=fwd]::view-transition-old(root){animation-name:vt-out-l}
+html[data-dir=fwd]::view-transition-new(root){animation-name:vt-in-r}
+html[data-dir=back]::view-transition-old(root){animation-name:vt-out-r}
+html[data-dir=back]::view-transition-new(root){animation-name:vt-in-l}
+html[data-dir=fade]::view-transition-old(root){animation:vt-fade-out .18s ease both}
+html[data-dir=fade]::view-transition-new(root){animation:vt-fade-in .24s ease both}
+::view-transition-group(cena-card),::view-transition-group(plato-img){animation-duration:.46s;animation-timing-function:cubic-bezier(.22,.9,.24,1)}
+::view-transition-old(cena-card),::view-transition-new(cena-card),::view-transition-old(plato-img),::view-transition-new(plato-img){height:100%;object-fit:cover;overflow:clip}
+::view-transition-old(cena-card){animation:vt-fade-out .2s ease both}
+::view-transition-new(cena-card){animation:vt-fade-in .3s .08s ease both}
+#tabs{view-transition-name:dock}
+::view-transition-new(dock):only-child{animation:vt-dock-in .38s cubic-bezier(.22,.8,.22,1) both}
+::view-transition-old(dock):only-child{animation:vt-dock-out .22s ease both}
+@keyframes vt-in-r{from{transform:translateX(36px);opacity:0}}
+@keyframes vt-out-l{to{transform:translateX(-24px);opacity:0}}
+@keyframes vt-in-l{from{transform:translateX(-36px);opacity:0}}
+@keyframes vt-out-r{to{transform:translateX(24px);opacity:0}}
+@keyframes vt-fade-in{from{opacity:0}}
+@keyframes vt-fade-out{to{opacity:0}}
+@keyframes vt-dock-in{from{transform:translateY(110%);opacity:0}}
+@keyframes vt-dock-out{to{transform:translateY(110%);opacity:0}}
+/* respaldo para navegadores sin transiciones de vista */
+.anim-fwd>*{animation:vt-in-r .32s cubic-bezier(.22,.8,.22,1) both}
+.anim-back>*{animation:vt-in-l .32s cubic-bezier(.22,.8,.22,1) both}
+.anim-fwd>*:nth-child(2),.anim-back>*:nth-child(2){animation-delay:.03s}.anim-fwd>*:nth-child(3),.anim-back>*:nth-child(3){animation-delay:.06s}
+.ticket.feat{transition:transform .15s}.ticket.feat:active,.ecard:active,.dish:active{transform:scale(.98)}
