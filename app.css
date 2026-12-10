@@ -100,3 +100,5 @@ html[data-dir=fade]::view-transition-new(root){animation:vt-fade-in .24s ease bo
 .anim-back>*{animation:vt-in-l .32s cubic-bezier(.22,.8,.22,1) both}
 .anim-fwd>*:nth-child(2),.anim-back>*:nth-child(2){animation-delay:.03s}.anim-fwd>*:nth-child(3),.anim-back>*:nth-child(3){animation-delay:.06s}
 .ticket.feat{transition:transform .15s}.ticket.feat:active,.ecard:active,.dish:active{transform:scale(.98)}
+/* sin rebote elástico: la barra flotante no se despega del fondo */
+html,body{overscroll-behavior-y:none}
