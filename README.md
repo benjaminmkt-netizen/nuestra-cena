@@ -2,7 +2,7 @@
 
 Web app para organizar cenas en pareja: platillos con fotos e ingredientes, lista del súper automática, tareas, gastos conectados al súper, invitación para WhatsApp y una biblioteca de ideas por motivo, formato, ambiente y temporada.
 
-- **App:** https://benjaminmkt-netizen.github.io/nuestra-cena/
+- **App:** https://nuestracena.netlify.app (copia en https://benjaminmkt-netizen.github.io/nuestra-cena/)
 - **Instalar:** en iPhone, Safari → Compartir → *Agregar a inicio*. En Android, Chrome → menú → *Instalar app*.
 - **Entrar:** con el código de la casa. El primer código que se escribe crea la casa.
 
