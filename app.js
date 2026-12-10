@@ -153,7 +153,7 @@ function statusV(){return !navigator.onLine?'Sin conexión: pueden seguir usando
 function gateV(){const first=S.gate==='nueva';return `<div class="gate"><form class="box" data-form="codigo"><div class="orn" style="width:96px">${GLASSES}</div><h1>Nuestra cena</h1>
   <p>${first?'Elijan el código de su casa. Con él entrarán desde cualquier celular.':'Escriban el código de su casa para entrar.'}</p>
   <input class="field" name="codigo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${first?'Mínimo 6 caracteres':'Código de la casa'}" required minlength="6">
-  <button class="btn gold">${first?'Crear y entrar':'Entrar'}</button><p class="err" id="gerr"></p>
+  <button class="btn gold">${first?'Crear y entrar':'Entrar'}</button><p class="err" id="gerr">${esc(S.gateMsg||'')}</p>
   ${first?'<p class="fine">Usen algo que solo ustedes sepan, por ejemplo una frase con números. Compártanlo solo entre ustedes.</p>':''}</form></div>`}
 
 function homeV(){
@@ -472,24 +472,31 @@ setInterval(()=>document.querySelectorAll('[data-cd]').forEach(el=>{const c=S.ce
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;render()});
 
 /* ---------- arranque ---------- */
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+async function session(){try{const{data}=await withTimeout(sb.auth.getSession(),6000);return data&&data.session?'si':'no'}catch(e){console.log('sesion',e);return 'error'}}
 async function entrar(codigo){
-  let{data:{session}}=await sb.auth.getSession();
-  if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error}
-  const{data,error}=await sb.rpc('entrar',{codigo});if(error)throw error;
+  if(await session()!=='si'){const r=await withTimeout(sb.auth.signInAnonymously(),10000);if(r.error)throw r.error}
+  const{data,error}=await withTimeout(sb.rpc('entrar',{codigo}),10000);if(error)throw error;
   await start(data)}
-async function start(casa){CASA=casa;LS.set('casa',casa);const c=LS.get('cache:'+casa,null);if(c){S.cenas=c.cenas||{};S.items=c.items||{};S.cfg=c.cfg||{};S.mode='ok'}render();
-  if(navigator.onLine){try{await loadAll()}catch(e){console.log(e);if(!c)S.mode='error'}subscribe();flush()}
-  if(!S.cfg.pareja&&navigator.onLine)setTimeout(()=>{if(!S.cfg.pareja&&!S.modal){S.modal={t:'pareja'};render()}},800)}
+let starting=0;
+async function start(casa){const run=++starting;CASA=casa;LS.set('casa',casa);const c=LS.get('cache:'+casa,null);if(c){S.cenas=c.cenas||{};S.items=c.items||{};S.cfg=c.cfg||{};S.mode='ok'}else S.mode='cargando';render();
+  if(!navigator.onLine)return;
+  const st=await session();if(run!==starting)return;
+  if(st==='no'){CASA=null;LS.set('casa',null);S.gate='entrar';S.gateMsg='Su sesión en este dispositivo terminó. Escriban de nuevo el código de la casa.';render();return}
+  if(st==='error'){S.mode='error';render();return}
+  try{await withTimeout(loadAll(),12000)}catch(e){console.log(e);S.mode=c?'ok':'error';render()}
+  subscribe();flush();
+  if(!S.cfg.pareja)setTimeout(()=>{if(CASA&&!S.cfg.pareja&&!S.modal){S.modal={t:'pareja'};render()}},800)}
 async function boot(){
-  if(!window.supabase||!CFG.url){document.getElementById('app').innerHTML='<p class="empty">Falta configurar la app.</p>';return}
-  sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'nc-auth'}});
+  if(!window.supabase||!CFG.url){window.ncFatal&&window.ncFatal('No se pudo cargar la app. Revisen su conexión.');return}
+  sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'nc-auth',lock:async(name,timeout,fn)=>await fn()}});
   const saved=LS.get('casa',null);
-  if(saved&&!navigator.onLine){await start(saved);return}
-  const{data:{session}}=await sb.auth.getSession();
-  if(session){const{data}=await sb.from('miembros').select('casa').limit(1);if(data&&data[0]){await start(data[0].casa);return}}
-  else if(saved){/* sesión perdida */}
-  try{const{data}=await sb.rpc('hay_casa');S.gate=data?'entrar':'nueva'}catch(e){S.gate='entrar'}
+  if(saved){await start(saved);return}
+  try{
+    if(await session()==='si'){const{data}=await withTimeout(sb.from('miembros').select('casa').limit(1),8000);if(data&&data[0]){await start(data[0].casa);return}}
+    const{data}=await withTimeout(sb.rpc('hay_casa'),5000);S.gate=data?'entrar':'nueva'
+  }catch(e){console.log(e);S.gate='entrar';S.gateMsg=navigator.onLine?'No pudimos conectar. Intenten de nuevo en un momento.':'Sin conexión. Conéctense para entrar la primera vez.'}
   render()}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-boot();
+boot().catch(e=>{console.log(e);window.ncFatal&&window.ncFatal('No se pudo abrir la app: '+(e&&e.message||e))});
 })();

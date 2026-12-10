@@ -25,6 +25,19 @@
 <nav id="tabs" hidden></nav>
 <div id="modal"></div>
 <div id="toast" role="status"></div>
+<script>
+(function(){
+  function show(msg){var a=document.getElementById('app');if(!a)return;if(a.getAttribute('data-ok'))return;
+    a.innerHTML='<div class="empty" style="padding-top:28vh;max-width:340px;margin:0 auto"><p style="font:400 30px/1.1 var(--serif);color:var(--ink);margin:0 0 10px">Algo no cargó bien</p><p class="caption" style="margin:0 0 18px">'+String(msg).replace(/[<>&]/g,'')+'</p><button class="btn" onclick="location.reload()">Reintentar</button><br><button class="btn quiet sm" style="margin-top:8px" onclick="window.ncRepair()">Reparar y reintentar</button></div>'}
+  window.ncFatal=show;
+  window.ncRepair=function(){var j=[];try{if(navigator.serviceWorker)j.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}
+    try{if(window.caches)j.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}
+    try{localStorage.removeItem('nc-auth');localStorage.removeItem('nc.casa')}catch(e){}
+    Promise.all(j).then(function(){location.reload()},function(){location.reload()})};
+  window.addEventListener('error',function(e){if(/Cargando/.test((document.getElementById('app')||{}).textContent||''))show('Detalle: '+(e.message||'error de script'))});
+  setTimeout(function(){var a=document.getElementById('app');if(a&&/^\s*Cargando…\s*$/.test(a.textContent))show('La conexión está tardando demasiado.')},15000);
+})();
+</script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="ideas.js"></script>
